@@ -9,13 +9,13 @@ fn main() {
     // The idiomatic use of `unwrap_or_else` is to
     // calculate a fallback value if Result resolves to an error
     let config = Config::build(&args).unwrap_or_else(|err| {
-        println!("Problem parsing arguments: {err}");
+        eprintln!("Problem parsing arguments: {err}");
         process::exit(1);
     });
 
     // This is a better approach to handling Results
     if let Err(e) = run(config) {
-        println!("Application error: {e}");
+        eprintln!("Application error: {e}");
         process::exit(1);
     }
 }
